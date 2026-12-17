@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: kmt-status-api
+    runtime: python
+    plan: free
+    buildCommand: ""
+    startCommand: python app.py
+    healthCheckPath: /health
+    envVars:
+      - key: KMT_STATUS_TOKEN
+        sync: false
+      - key: ALLOWED_ORIGIN
+        value: https://v1404.onrender.com
